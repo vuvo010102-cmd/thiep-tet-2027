@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Mừng Năm Mới 2027 — Gửi Thảo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            tet: {
+              deep: '#4a0d16',
+              wine: '#7a1626',
+              red: '#a31d2d',
+              gold: '#e6b85c',
+              goldLight: '#f8df9c',
+              cream: '#fff9ef',
+              creamBorder: '#ebd2a0',
+              ink: '#42161c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Nền gradient đỏ thẫm - đỏ rượu vang ấm áp và sang trọng */
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(230, 184, 92, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(248, 223, 156, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(163, 29, 45, 0.45) 0%, transparent 55%),
+        linear-gradient(145deg, #3b0810 0%, #681220 48%, #420a13 100%);
+      overflow-x: hidden;
+      color: #fff9ef;
+    }
+
+    /* Canvas nền toàn màn hình: hoa mai vàng rơi & pháo hoa */
+    #tetCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Lớp hiệu ứng trái tim / ngôi sao bay lên khi hẹn kèo */
+    #floatingLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    /* Đổ bóng sang trọng cho phong bì và thẻ thiệp */
+    .luxury-shadow {
+      box-shadow:
+        0 24px 60px rgba(24, 2, 6, 0.55),
+        0 0 0 1px rgba(248, 223, 156, 0.3),
+        0 0 35px rgba(230, 184, 92, 0.16);
+    }
+
+    .card-paper {
+      background:
+        radial-gradient(circle at top right, rgba(248, 223, 156, 0.28), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(230, 184, 92, 0.18), transparent 45%),
+        linear-gradient(180deg, #fffdf9 0%, #fff6e6 100%);
+      box-shadow:
+        0 28px 70px rgba(24, 2, 6, 0.6),
+        inset 0 0 0 1px rgba(212, 165, 89, 0.45),
+        inset 0 0 0 8px rgba(255, 252, 244, 0.8),
+        inset 0 0 0 9px rgba(212, 165, 89, 0.32);
+    }
+
+    /* Hiệu ứng nổi nhẹ cho phong bì */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Hiệu ứng mở thiệp */
+    @keyframes cardReveal {
+      0% { opacity: 0; transform: translateY(28px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal {
+      animation: cardReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hiệu ứng lấp lánh nhẹ cho nút vàng */
+    @keyframes shimmerBtn {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gold-btn {
+      background: linear-gradient(120deg, #d89b3c, #f8df9c, #e6b85c, #f5d380);
+      background-size: 220% 220%;
+      animation: shimmerBtn 4.5s ease infinite;
+    }
+
+    /* Hiệu ứng tim / sao bay lên */
+    @keyframes floatUpAndFade {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6) rotate(-10deg);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1.1) rotate(8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-170px) scale(0.95) rotate(18deg);
+      }
+    }
+    .floating-emoji {
+      position: fixed;
+      font-size: 24px;
+      user-select: none;
+      animation: floatUpAndFade 2.1s ease-out forwards;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Viền vàng mỏng tinh tế cho phong bì */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+    .envelope-perspective {
+      perspective: 900px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex items-center justify-center p-4 sm:p-6">
+
+  <!-- Canvas nền hoa mai vàng rơi & pháo hoaconfetti -->
+  <canvas id="tetCanvas"></canvas>
+
+  <!-- Layer chứa tim/sao bay lên khi bấm Hẹn kèo -->
+  <div id="floatingLayer"></div>
+
+  <!-- Khung nội dung chính -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center">
+
+    <!-- 1. MÀN HÌNH MỞ ĐẦU (ENVELOPE / GREETING COVER) -->
+    <section id="coverScreen" class="w-full max-w-md text-center flex flex-col items-center animate-reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/25 border border-tet-gold/40 text-tet-goldLight text-xs sm:text-sm font-medium tracking-wide mb-5 backdrop-blur-sm">
+        <span>🌼</span>
+        <span>Xuân 2027 • An Khang &amp; Hạnh Phúc</span>
+        <span>🌼</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-tet-goldLight leading-snug mb-2 drop-shadow-md">
+        Gửi Thảo nhân dịp năm mới 2027
+      </h1>
+      <p class="text-sm sm:text-base text-amber-100/85 mb-8">
+        Một tấm thiệp nhỏ gói trọn thật nhiều lời chúc ấm áp dành riêng cho bạn
+      </p>
+
+      <!-- Minh họa phong bì lì xì / thiệp Tết tối giản bằng SVG -->
+      <div id="envelopeBox" class="envelope-perspective float-slow mb-8 w-64 sm:w-72 mx-auto cursor-pointer select-none" title="Bấm để mở thiệp">
+        <div class="relative w-full h-44 sm:h-48 rounded-2xl bg-gradient-to-b from-[#9c1c2c] to-[#73111e] luxury-shadow border border-tet-gold/50 overflow-hidden flex items-center justify-center">
+          <!-- Họa tiết góc chìm -->
+          <div class="absolute inset-3 rounded-xl border border-tet-gold/25 pointer-events-none"></div>
+
+          <!-- Nắp phong bì -->
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-24 z-10">
+            <svg viewBox="0 0 300 120" class="w-full h-full drop-shadow-md" preserveAspectRatio="none">
+              <path d="M0,0 L300,0 L150,108 Z" fill="#b42334" stroke="#e6b85c" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Con dấu vàng tròn ở giữa -->
+          <div class="relative z-20 mt-6 w-16 h-16 rounded-full gold-btn shadow-lg border-2 border-[#fff4d4] flex items-center justify-center text-tet-deep font-serif font-bold text-xl">
+            2027
+          </div>
+
+          <!-- Nhánh hoa mai nhỏ trang trí hai bên -->
+          <span class="absolute bottom-3 left-4 text-xl opacity-85">🌼</span>
+          <span class="absolute bottom-3 right-4 text-xl opacity-85">✨</span>
+        </div>
+      </div>
+
+      <!-- Nút bấm mở thiệp -->
+      <button
+        id="openCardBtn"
+        class="gold-btn text-tet-deep font-bold text-base sm:text-lg px-8 py-3.5 rounded-full shadow-[0_12px_30px_rgba(230,184,92,0.35)] hover:scale-105 active:scale-95 transition-transform duration-200 cursor-pointer flex items-center gap-2.5"
+      >
+        <span>Mở thiệp chúc Tết</span>
+        <span aria-hidden="true">🧧</span>
+      </button>
+    </section>
+
+    <!-- 2. TẤM THIỆP CHÍNH -->
+    <section id="mainCard" class="hidden w-full card-paper rounded-3xl p-6 sm:p-10 md:p-12 text-tet-ink relative overflow-hidden">
+      <!-- Họa tiết hoa mai trang trí nhẹ nhàng ở góc -->
+      <div class="absolute top-4 left-5 text-2xl sm:text-3xl opacity-75 select-none pointer-events-none">🌼</div>
+      <div class="absolute top-4 right-5 text-2xl sm:text-3xl opacity-75 select-none pointer-events-none">✨</div>
+      <div class="absolute bottom-4 left-5 text-xl opacity-55 select-none pointer-events-none">🌸</div>
+      <div class="absolute bottom-4 right-5 text-xl opacity-55 select-none pointer-events-none">🌼</div>
+
+      <!-- Phần đầu thiệp -->
+      <div class="text-center mb-6 sm:mb-8">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#a31d2d]/10 border border-[#a31d2d]/20 text-[#8f1826] text-xs font-semibold tracking-widest uppercase mb-3">
+          Xuân Đinh Mùi • 2027
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-[#8c1524] leading-tight mb-2">
+          Chúc Mừng Năm Mới 2027!
+        </h1>
+        <p class="font-serif italic text-lg sm:text-xl text-[#b37b24] font-medium">
+          Gửi Thảo thương mến
+        </p>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-[#d4a559] to-transparent mx-auto mt-4"></div>
+      </div>
+
+      <!-- Nội dung lời chúc (giữ nguyên trọn vẹn từng câu chữ, trình bày thoáng đẹp) -->
+      <div class="space-y-4 text-[15px] sm:text-[17px] leading-relaxed text-[#42161c] max-w-xl mx-auto text-center sm:text-left font-normal mb-7">
+        <p class="font-medium text-[#7a1626] text-center text-base sm:text-lg">
+          Chúc mừng năm mới 2027.
+        </p>
+        <p>
+          Chúc Thảo và gia đình Thảo thật nhiều sức khoẻ, thật nhiều niềm vui, niềm hạnh phúc.
+        </p>
+        <p>
+          Bản thân thì ngày càng xinh, dễ thương và lúc nào cũng cười rạng rỡ nha.
+        </p>
+        <p>
+          Công việc học tập luôn suôn sẻ và rực rỡ hơn nữa.
+        </p>
+        <p class="font-medium text-[#8c1524] bg-[#f8df9c]/35 rounded-2xl px-4 py-3 border border-[#e6b85c]/40 text-center">
+          Hy vọng sang năm mới bạn và mình có dịp đi chơi chung.
+        </p>
+      </div>
+
+      <!-- Dòng thông báo dễ thương khi bấm "Hẹn kèo đi chơi năm mới ✨" -->
+      <div
+        id="dateNotice"
+        class="hidden mb-6 mx-auto max-w-lg rounded-2xl bg-[#8c1524] text-[#fff8e7] px-5 py-3.5 text-center text-sm sm:text-[15px] font-medium shadow-lg border border-tet-gold/50 animate-reveal"
+      >
+        Đã lưu lời hẹn! Năm mới nhớ đi chơi cùng nhau nhé Thảo! 💖✨
+      </div>
+
+      <!-- 3. CÁC NÚT TƯƠNG TÁC BÊN DƯỚI THIỆP -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button
+          id="fireworkBtn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#a31d2d] to-[#7a1626] text-[#fff8e7] text-sm sm:text-[15px] font-semibold shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+        >
+          <span>Bắn pháo hoa 🎉</span>
+        </button>
+
+        <button
+          id="dateBtn"
+          class="gold-btn inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-tet-deep text-sm sm:text-[15px] font-bold shadow-md hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+        >
+          <span>Hẹn kèo đi chơi năm mới ✨</span>
+        </button>
+
+        <button
+          id="resetBtn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-full bg-white/90 text-[#7a1626] border border-[#d4a559]/60 text-sm sm:text-[15px] font-medium hover:bg-[#fff4dc] active:scale-95 transition-all cursor-pointer"
+        >
+          <span>Xem lại từ đầu</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CANVAS NỀN: CÁNH HOA MAI VÀNG, HẠT ÁNH SÁNG & PHÁO HOA GIẤY VÀNG/ĐỎ
+    // =========================================================================
+    const canvas = document.getElementById('tetCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let cw = (canvas.width = window.innerWidth);
+    let ch = (canvas.height = window.innerHeight);
+
+    const petals = [];
+    const sparkles = [];
+    const confettiParticles = [];
+
+    function resizeCanvas() {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Khởi tạo cánh hoa mai vàng rơi chậm rãi
+    function createPetal() {
+      return {
+        x: Math.random() * cw,
+        y: Math.random() * ch - ch * 0.2,
+        size: Math.random() * 6 + 5,
+        speedY: Math.random() * 0.9 + 0.45,
+        speedX: (Math.random() - 0.5) * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.025,
+        alpha: Math.random() * 0.45 + 0.45,
+        color: Math.random() > 0.25 ? '#f5cb5c' : '#ffe394',
+      };
+    }
+
+    // Khởi tạo hạt ánh sáng vàng kim lấp lánh
+    function createSparkle() {
+      return {
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        r: Math.random() * 2 + 0.8,
+        speedY: -(Math.random() * 0.35 + 0.12),
+        pulse: Math.random() * Math.PI * 2,
+        pulseSpeed: Math.random() * 0.04 + 0.015,
+      };
+    }
+
+    function initBackground() {
+      petals.length = 0;
+      sparkles.length = 0;
+      const petalCount = Math.min(34, Math.max(18, Math.floor(cw / 42)));
+      const sparkleCount = Math.min(40, Math.max(20, Math.floor(cw / 35)));
+      for (let i = 0; i < petalCount; i++) petals.push(createPetal());
+      for (let i = 0; i < sparkleCount; i++) sparkles.push(createSparkle());
+    }
+    initBackground();
+
+    // Vẽ một cánh hoa mai nhỏ dịu dàng
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Bắn pháo hoa / confetti vàng & đỏ rực rỡ
+    function launchFireworks(burstCount = 3) {
+      const colors = ['#f8df9c', '#e6b85c', '#ffd166', '#e63946', '#ff6b6b', '#fff5d6'];
+      for (let b = 0; b < burstCount; b++) {
+        setTimeout(() => {
+          const originX = cw * (0.2 + Math.random() * 0.6);
+          const originY = ch * (0.18 + Math.random() * 0.36);
+          const count = 48;
+
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+            const speed = Math.random() * 5.2 + 1.8;
+            confettiParticles.push({
+              x: originX,
+              y: originY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.2,
+              size: Math.random() * 5.5 + 3,
+              alpha: 1,
+              decay: Math.random() * 0.012 + 0.008,
+              rotation: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.2,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              isCircle: Math.random() > 0.55,
+            });
+          }
+        }, b * 240);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 1. Vẽ hạt ánh sáng lấp lánh
+      for (let i = 0; i < sparkles.length; i++) {
+        const s = sparkles[i];
+        s.y += s.speedY;
+        s.pulse += s.pulseSpeed;
+        if (s.y < -10) {
+          s.y = ch + 10;
+          s.x = Math.random() * cw;
+        }
+        const alpha = 0.2 + Math.abs(Math.sin(s.pulse)) * 0.65;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#f8df9c';
+        ctx.globalAlpha = alpha;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 2. Vẽ cánh hoa mai vàng rơi chậm
+      for (let i = 0; i < petals.length; i++) {
+        const p = petals[i];
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.angle) * 0.25;
+        p.angle += p.spin;
+        if (p.y > ch + 20) {
+          p.y = -20;
+          p.x = Math.random() * cw;
+        }
+        if (p.x > cw + 20) p.x = -20;
+        if (p.x < -20) p.x = cw + 20;
+        drawPetal(p);
+      }
+
+      // 3. Vẽ pháo hoa giấy vàng/đỏ
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const c = confettiParticles[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.08; // trọng lực nhẹ
+        c.vx *= 0.985;
+        c.rotation += c.spin;
+        c.alpha -= c.decay;
+
+        if (c.alpha <= 0) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rotation);
+        ctx.globalAlpha = Math.max(0, c.alpha);
+        ctx.fillStyle = c.color;
+        if (c.isCircle) {
+          ctx.beginPath();
+          ctx.arc(0, 0, c.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-c.size / 2, -c.size * 0.35, c.size, c.size * 0.7);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // 2. TƯƠNG TÁC MỞ THIỆP, PHÁO HOA, HẸN KÈO & XEM LẠI TỪ ĐẦU
+    // =========================================================================
+    const coverScreen = document.getElementById('coverScreen');
+    const envelopeBox = document.getElementById('envelopeBox');
+    const openCardBtn = document.getElementById('openCardBtn');
+    const mainCard = document.getElementById('mainCard');
+    const fireworkBtn = document.getElementById('fireworkBtn');
+    const dateBtn = document.getElementById('dateBtn');
+    const dateNotice = document.getElementById('dateNotice');
+    const resetBtn = document.getElementById('resetBtn');
+    const floatingLayer = document.getElementById('floatingLayer');
+
+    let isOpening = false;
+
+    function openGreetingCard() {
+      if (isOpening) return;
+      isOpening = true;
+      envelopeBox.classList.remove('float-slow');
+      envelopeBox.classList.add('envelope-opening');
+      launchFireworks(3);
+
+      setTimeout(() => {
+        coverScreen.classList.add('hidden');
+        mainCard.classList.remove('hidden');
+        mainCard.classList.remove('animate-reveal');
+        void mainCard.offsetWidth; // trigger reflow
+        mainCard.classList.add('animate-reveal');
+        isOpening = false;
+      }, 480);
+    }
+
+    openCardBtn.addEventListener('click', openGreetingCard);
+    envelopeBox.addEventListener('click', openGreetingCard);
+
+    // Nút bắn pháo hoa
+    fireworkBtn.addEventListener('click', () => {
+      launchFireworks(4);
+    });
+
+    // Hiệu ứng tim & sao bay lên khi bấm nút Hẹn kèo đi chơi
+    function spawnFloatingEmojis() {
+      const icons = ['💖', '✨', '🌟', '💛', '🥰', '🎉'];
+      const total = 14;
+      for (let i = 0; i < total; i++) {
+        setTimeout(() => {
+          const el = document.createElement('span');
+          el.className = 'floating-emoji';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = `${15 + Math.random() * 70}%`;
+          el.style.bottom = `${18 + Math.random() * 18}%`;
+          el.style.fontSize = `${20 + Math.random() * 14}px`;
+          floatingLayer.appendChild(el);
+          setTimeout(() => el.remove(), 2200);
+        }, i * 85);
+      }
+    }
+
+    dateBtn.addEventListener('click', () => {
+      dateNotice.classList.remove('hidden');
+      dateNotice.classList.remove('animate-reveal');
+      void dateNotice.offsetWidth;
+      dateNotice.classList.add('animate-reveal');
+      spawnFloatingEmojis();
+      launchFireworks(2);
+    });
+
+    // Nút xem lại từ đầu
+    resetBtn.addEventListener('click', () => {
+      mainCard.classList.add('hidden');
+      dateNotice.classList.add('hidden');
+      envelopeBox.classList.remove('envelope-opening');
+      envelopeBox.classList.add('float-slow');
+      coverScreen.classList.remove('hidden');
+      coverScreen.classList.remove('animate-reveal');
+      void coverScreen.offsetWidth;
+      coverScreen.classList.add('animate-reveal');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Khởi chạy hiệu ứng nền ngay khi trang tải xong
+    window.addEventListener('load', () => {
+      animate();
+    });
+  </script>
+</body>
+</html>
